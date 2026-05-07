@@ -1,0 +1,20 @@
+CREATE TABLE zhijunfund.fund_asset_type (
+    id                          bigint(20)         NOT NULL         AUTO_INCREMENT  comment 'ID',
+    secucode                    varchar(30)        NOT NULL         comment '基金交易代码',
+    maincode                    varchar(30)        NOT NULL         comment '基金主代码',
+    name_abbr                   varchar(100)       NOT NULL         comment '基金简称',
+    start_date                  datetime           NULL             comment '成立日期',
+    listed_state                tinyint(4)         NULL             comment '上市状态',
+    first_class_type            varchar(100)       NULL             comment '基金一级分类',
+    second_class_type           varchar(100)       NULL             comment '基金二级分类',
+    asset_type                  varchar(100)       NULL             comment '基金资产配置分类',
+    update_time                 timestamp          NOT NULL         comment '更新时间'  DEFAULT  CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    jsid                        bigint(20)         NOT NULL,
+    UNIQUE KEY (secucode, first_class_type, second_class_type),
+    UNIQUE KEY JSID (jsid),
+    key        (secucode),
+    KEY        (first_class_type),
+    KEY        (second_class_type),
+    KEY        (asset_type),
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

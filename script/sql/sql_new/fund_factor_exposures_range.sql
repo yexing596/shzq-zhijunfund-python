@@ -1,0 +1,56 @@
+create table zhijunfund.fund_factor_exposures_range
+(
+    id              bigint auto_increment comment 'id'
+        primary key,
+    TradingDay      datetime                            not null comment '交易日',
+    value_type      varchar(20)                         not null,
+    country         decimal(10, 6)                      not null,
+    beta            decimal(10, 6)                      not null,
+    momentum        decimal(10, 6)                      not null,
+    size            decimal(10, 6)                      not null,
+    earnings_yield  decimal(10, 6)                      not null,
+    residual_vol    decimal(10, 6)                      not null,
+    growth          decimal(10, 6)                      not null,
+    book_to_price   decimal(10, 6)                      not null,
+    leverage        decimal(10, 6)                      not null,
+    liquidity       decimal(10, 6)                      not null,
+    non_linear_size decimal(10, 6)                      not null,
+    ind_0           decimal(10, 6)                      not null,
+    ind_1           decimal(10, 6)                      not null,
+    ind_2           decimal(10, 6)                      not null,
+    ind_3           decimal(10, 6)                      not null,
+    ind_4           decimal(10, 6)                      not null,
+    ind_5           decimal(10, 6)                      not null,
+    ind_6           decimal(10, 6)                      not null,
+    ind_7           decimal(10, 6)                      not null,
+    ind_8           decimal(10, 6)                      not null,
+    ind_9           decimal(10, 6)                      not null,
+    ind_10          decimal(10, 6)                      not null,
+    ind_11          decimal(10, 6)                      not null,
+    ind_12          decimal(10, 6)                      not null,
+    ind_13          decimal(10, 6)                      not null,
+    ind_14          decimal(10, 6)                      not null,
+    ind_15          decimal(10, 6)                      not null,
+    ind_16          decimal(10, 6)                      not null,
+    ind_17          decimal(10, 6)                      not null,
+    ind_18          decimal(10, 6)                      not null,
+    ind_19          decimal(10, 6)                      not null,
+    ind_20          decimal(10, 6)                      not null,
+    ind_21          decimal(10, 6)                      not null,
+    ind_22          decimal(10, 6)                      not null,
+    ind_23          decimal(10, 6)                      not null,
+    ind_24          decimal(10, 6)                      not null,
+    ind_25          decimal(10, 6)                      not null,
+    ind_26          decimal(10, 6)                      not null,
+    ind_27          decimal(10, 6)                      not null,
+    period          int(4)                              not null,
+    update_time     timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '更新时间',
+    jsid            bigint                              not null,
+    constraint JSID
+        unique (jsid),
+    constraint TradingDay_Type
+        unique (TradingDay, value_type, period)
+);
+
+create index TradingDay
+    on zhijunfund.fund_factor_exposures_range (TradingDay);

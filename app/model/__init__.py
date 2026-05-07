@@ -1,0 +1,504 @@
+# 自定义指数
+from .shzq_customized_index import index_back_testing, compute_custom_index_indicators, \
+    compute_ci_nv, compute_ci_adjust_weight, compute_ci_performance, compute_ci_component_indicator, \
+    get_ci_return_period, get_ci_return_rolling, compute_ci_daily_weight
+
+# 删除python过期日志文件
+from .clean_log import delete_python_logs
+
+# 基金公司单一指标排名
+from .shzq_com_rank_assetreturn import shzq_com_rank_assetreturn
+from .shzq_com_rank_reversesale import shzq_com_rank_reversesale
+from .shzq_com_rank_operquality import shzq_com_rank_operquality
+from .shzq_com_rank_operratio import shzq_com_rank_operratio
+from .shzq_com_rank_issuequality import shzq_com_rank_issuequality
+# 单一指标排名
+from .shzq_rank_profit import shzq_profit_rank, shzq_profit_rank_his
+from .shzq_rank_wanvprofitrate import shzq_wanvprofitrate_rank, shzq_wanvprofitrate_rank_his
+from .shzq_rank_investor_return import shzq_investor_return_rank
+from .shzq_rank_sharpe import shzq_sharpe_rank, shzq_sharpe_rank_his
+from .shzq_rank_return_weekly import shzq_rank_return_weekly
+
+# 指数专区-指数分析-业绩分析-收益接口
+from .shzq_index_section import (get_index_return_period, get_index_return_rolling, get_index_return_rolling_distribute,
+                                 get_index_stock_erp, get_index_stock_pepb, get_index_stock_turnoverrate,
+                                 get_index_stock_dividendratio)
+
+# 私募收益页面接口
+from .shzq_pf_return import get_pf_return_rolling, get_pf_return_period, get_pf_return_and_distribution, \
+    get_pf_nv_return_his, get_pf_return_trend, get_pf_size_trend
+from .shzq_pf_return_rank_new import shzq_pf_return_rank
+from .shzq_pf_return_mean_new import shzq_pf_return_mean
+
+# 组合策略
+from .shzq_portfolio_analysis_new import shzq_portfolio_calculate, shzq_portfolio_update, \
+    update_all_holding_indicators, portfolio_cum_return, shzq_adjust_excess_return, shzq_adjust_effect, \
+    shzq_adjust_excess_return_daily, get_client_holding_cumulative_return, get_client_indicators
+from .client_holding_analysis import shzq_redeem_available
+from .shzq_portfolio_analysis import fund_portfolio_recalculate
+from .shzq_portfolio_return import calc_portfolio_return_q, calc_portfolio_return_y
+from .shzq_portfolio_performance import calc_portfolio_performance
+
+from .shzq_investadvisor_performance import shzq_investadvisor_performance
+from .shzq_investadvisor_performance_st import shzq_investadvisor_performance_st
+from .shzq_investadvisor_fund_top3 import shzq_investadvisor_top3
+from .fund_interval_return_monthly import fund_interval_return_monthly
+
+#自定义指数-收益走势接口、各区间日期
+from .product_summary import get_ci_historical_performance
+from .product_summary import get_ci_period
+from .product_summary import get_index_period
+from .product_summary import get_index_historical_performance
+from .shzq_index_correlcoeffi import get_ci_correlcoeffi
+from .index_indicators_ranking import index_indicators_ranking
+
+# ETF
+from .shzq_etf_issue_latest import etf_issue_latest
+from .shzq_etf_type_change import shzq_etf_type_change_daily, shzq_etf_type_change_his
+from .shzq_etf_size_share import etf_size_share, etf_size_share_trend_his
+from .shzq_etf_segment import shzq_etf_segment, shzq_etf_segment_his, get_etf_segment_summary, get_etf_segment_detail
+
+from .shzq_etf_indicator import etf_indicator
+from .shzq_etf_indicator_result import etf_indicator_result
+from .shzq_etf_score_result import etf_score_result
+
+#基金公司总体评价
+from .fund_company_remark_1 import fund_company_remark_1
+from .fund_company_remark_2 import fund_company_remark_2
+from .fund_company_remark_3 import fund_company_remark_3
+from .fund_company_remark_4 import fund_company_remark_4
+
+#异动（基金、经理、公司）
+from .SHZQ_FundWarning import shzq_fund_warning
+from .shzq_manager_warning import shzq_manager_warning
+from .shzq_company_event import shzq_company_event
+from .shzq_fundmanager_compositeindex import shzq_fundmanager_compositeindex
+from .shzq_comrank_fundprofit import shzq_comrank_fundprofit
+
+# 主题基金评价
+# from .shzq_themefund_coverage import theme_coverage
+from .shzq_themefund import theme_coverage
+from .shzq_themefund_update import theme_update
+from .shzq_themefund_cls_interval_return import cls_interval_return
+
+# 财联社榜单
+from .shzq_bd_investor_return import bd_investor_return
+from .shzq_cls_bd_themefund import cls_bd_themefund
+# from .shzq_sharpe_rank import shzq_sharpe_rank
+from .shzq_cls_bd_fivestar import cls_bd_fivestar
+from .shzq_cls_bd_wanvprofitrate import cls_bd_wanvprofitrate
+from .shzq_cls_bd_totalprofit import cls_bd_totalprofit
+from .shzq_cls_bd_performance import cls_bd_performance
+from .shzq_cls_bd_fundperformance import cls_bd_fundperformance
+from .shzq_cls_bd_etfredemption import cls_bd_etfredemption
+from .shzq_cls_bd_fivestarcompany import cls_bd_fivestarcompany
+from .shzq_cls_bd_companyprofit import cls_bd_companyprofit
+from .shzq_cls_bd_fundperformance_etf import cls_bd_fundperformance_etf
+from .shzq_cls_bd_etfredemption_daily import cls_bd_etfredemption_daily
+from .shzq_cls_bd_etfavgamount import cls_bd_etfavgamount
+from .shzq_cls_bd_etfdiscountratio import cls_bd_etfdiscountratio
+from .shzq_cls_bd_etfstrategy import cls_bd_etfstrategy
+from .shzq_cls_bd_etfkeystock import cls_bd_etfkeystock
+
+# 基金风险等级相关
+from .shzq_fundfourelements import fundfourelements
+from .shzq_fundrisklevel_latest import shzq_fundrisklevel_latest
+from .shzq_fundbasicrisklevel import shzq_fundbasicrisklevel
+from .shzq_fundbasicrisklevel import wechat_reminder
+
+#基金经理雷达能力评分
+from .shzq_manager_ability_radar import manager_ability_radar
+from .sync_manager_stockstyle import ManagerStyleAnalyzer
+
+#基金标签
+from .shzq_fundtag_qdii import shzq_fundtag_qdii
+from .shzq_fundtag_operation_status import shzq_fundtag_operation_status
+
+#指数区间收益率宽表
+from .index_interval_return import index_interval_return
+#关联指数基金
+from .shzq_tracedindex_fund import shzq_tracedindex_fund
+from .shzq_index_correlcoeffi import shzq_index_correlcoeffi
+from .shzq_index_dividendratio import shzq_index_dividendgr
+
+# 基金经理属性标签-基金统计
+from .shzq_fmattribute_cntsize_new import fm_label_cnt_size
+from .shzq_fmattribute_accession import fm_label_accession
+
+from .fund_rev_in_first_page import cal_first_page_rev_stat
+from .optimization import get_optimization_results
+from .optimization import get_black_litterman_equilibrium_return_and_volatility
+from .optimization import get_black_litterman_optimization_results
+from .optimization_repository import get_fund_type
+from .optimization_repository import get_fund_chiname
+from .optimization_repository import get_fund_info
+from .my_cal_portfolio import save_data
+from .cal_index_indicators_deployment import get_market_performance
+from .cal_index_indicators_deployment import calculate_indexes_latest_period_return
+from .cal_index_indicators_deployment import calculate_shzq_indexes_latest_period_return
+# %%
+# 收益率计算
+# from .fund_ret_calculator import calculate_funds_original_nv
+# from .fund_ret_calculator import calculate_funds_period_nv
+# from .fund_ret_calculator import get_daily_return_new
+from .fund_ret_calculator import calculate_period_return_ranking,calculate_period_return_mean
+
+# %%
+# 业绩走势
+from .product_summary import get_fund_historical_performance
+from .product_summary import get_nv_return_table
+from .product_summary import get_fund_period
+from .product_summary import get_kind_returns
+from .product_summary import get_fund_non_end_type_by_date
+from .product_summary import get_barra_sw_industry_performance_trend
+
+# 私募分析
+from .product_summary_priv import get_fund_period_priv
+from .product_summary_priv import get_fund_historical_performance_priv
+from .product_summary_priv import get_kind_returns_priv
+from .pf_strategy_type_change import pf_strategy_type_change
+from .priv_funds_sample import priv_funds_sample
+from .t_fund_code_dx import t_fund_code_dx
+from .pf_vol_type_change import pf_vol_type_change
+from .pf_index_insert import get_pf_index_base_date
+from .pf_index_calculator import sync_hist_define_pf_index_sample
+from .pf_index_calculator import sync_hist_calculate_pf_index_weekly_quote
+from .pf_distribution import pf_distribution
+from .pf_distribution import pf_distribution_abnormal
+from .pf_distribution import pf_distribution_abnormal_single
+from .pf_fundrating import pf_fundrating
+
+# %%
+# 收益与风险
+from .fund_return_risk import get_fund_return_and_distribution
+from .fund_return_risk import get_fund_index_interval_return
+from .fund_return_risk import get_fund_latest_nv_day
+from .fund_return_risk import get_fund_and_index_interval_maximum_drawdown
+from .fund_return_risk import get_return_and_risk_indicators
+from .fund_return_risk import get_return_forecast
+from .fund_return_risk import get_ewma_var_forcast
+from .fund_return_risk import get_rolling_returns
+from .fund_return_risk import get_rolling_mdds
+from .fund_return_risk import calculate_rolling_returns_server
+from .fund_return_risk import get_fund_return_distribution_new
+from .fund_return_risk import get_return_forecast_new
+#同类基金scucode
+from .fund_return_risk import get_risk_indicator_secucodes
+from .fund_return_risk import get_risk_earnings
+from .fund_return_risk import get_fund_analysis_secucodes
+# 风险页面
+from .risk_return_evaluation import get_interval_return_risk_rank
+from .risk_return_evaluation import get_return_risk_rank
+from .risk_return_evaluation import get_return_risk_data
+from .risk_return_evaluation import get_adjust_time
+from .risk_return_evaluation import get_return_risk_rank_new
+
+# %%
+# 收益归因
+# 股票行业分布和回报占比
+from .return_attribution import get_fund_industry_allocation_vachange
+# TM_HM
+from .return_attribution import get_fund_index_model
+# brinson
+from .return_attribution import fund_multi_brinson
+from .return_attribution import save_fund_multi_brinson_multithreading
+from .return_attribution import save_fund_industry_contribution_multithreading
+
+# 收益因子分解
+from .factor_attribution import stock_portfolio_return_decomposition
+from .factor_attribution import calculate_fund_historical_factor_exposures
+from .factor_attribution import get_fund_factor_exposure
+from .factor_attribution import update_fund_factor_exposures
+from .factor_attribution import calculate_fund_historical_key_factor_exposures
+from .factor_attribution import update_fund_key_factor_exposures
+from .factor_attribution import stock_portfolio_return_decomposition_by_port_type
+from .factor_attribution import get_fund_factor_exposure_by_port_type
+
+# 场景分析
+from .scenarios_return import update_scenarios
+from .scenarios_return import get_scenarios_return
+from .shzq_fund_scenario_index_return import shzq_fund_scenario_index_return
+
+# 组合分析
+from .portfolio_analysis import is_portfolio_data
+from .portfolio_analysis import get_portfolio_return_risk_indicators
+from .portfolio_analysis import get_portfolio_performance
+from .assets_analysis import get_assets_analysis
+from .cal_portfolio_indicators import specific_portfolio_indicators_calculator
+# %%
+# 基金评测(非货币市场基金) - 持仓分析
+# from .fund_asset_analysis import get_ratio_in_total_asset
+
+# 基金经理评测
+from .manager_platform_port import manager_index_curve_time_period
+from .manager_platform_port import manager_index_curve
+from .manager_platform_port import represent_fund_select
+from .manager_platform_port import represent_fund_curve
+from .manager_platform_port import return_and_distribution
+from .manager_platform_port import get_end_date
+from .manager_platform_port import manager_interval_return
+from .manager_platform_port import manager_interval_draw_down
+# from .manager_platform_port import manager_index_curve_time_period
+from .manager_platform_port import return_and_risk_indicators
+from .manager_platform_port import manager_size_time_period
+from .manager_platform_port import asset_distribution_end_date
+from .manager_platform_port import asset_distribution
+from .manager_platform_port import asset_distribution_change
+from .manager_platform_port import stock_distribution_end_date
+from .manager_platform_port import stock_distribution_time_period
+from .manager_platform_port import stock_style_end_date
+from .manager_platform_port import max_industry_distribution
+from .manager_platform_port import industry_distribution_change
+from .manager_platform_port import max_stocks
+from .manager_platform_port import max_stocks_changes
+from .manager_platform_port import stocks_details_time_period
+from .manager_platform_port import stocks_details
+from .manager_platform_port import manager_size
+from .manager_platform_port import stocks_details_curves
+from .manager_platform_port import bond_distribution_end_date
+from .manager_platform_port import bond_distribution_time_period
+from .manager_platform_port import bond_distribution
+from .manager_platform_port import bond_distribution_changes
+from .manager_platform_port import asset_distribution_end_date
+from .manager_platform_port import manager_size_time_period
+from .manager_platform_port import max_bonds
+from .manager_platform_port import max_bonds_changes
+# from .manager_platform_port import calculate_fund_interval_returns_distribution
+from .manager_platform_port import get_funds_number_by_freq_and_types
+from .manager_platform_port import cumulative_return_curve
+from .manager_platform_port import cumulative_return_curve_time_period
+from .manager_platform_port import return_and_volatility
+# from .manager_platform_port import fund_manager_remark
+from .manager_platform_port import get_manager_half_year_report_dates
+from .manager_platform_port import get_manager_interval_return
+from .manager_platform_port import get_manager_size
+from .manager_platform_port import get_manager_size_chart
+from .manager_platform_port import get_manager_fund_type_distribution
+from .manager_platform_port import get_manager_information_by_date
+from .manager_platform_port import calculate_managed_funds_performance_by_date
+from .manager_platform_port import calculate_manager_interval_return_by_date
+from .manager_platform_port import calculate_manager_term_performance_by_date
+from .manager_platform_port import calculate_managers_term_performance_by_date
+from .manager_platform_port import get_manager_default_types
+from .fund_manager_prefer_remark import manager_preference
+from .fund_manager_company_remark import manager_company
+from .fund_manager_return_remark import manager_performance
+from .fund_manager_prefer_remark import get_preferred_industries
+
+# 相似基金
+from .similar_funds_port import find_similar_funds
+
+# 基金评论
+from .money_fund_remark import money_fund_remark
+from .fund_remark_1 import fund_remark_1
+from .fund_remark_2 import fund_remark_2
+from .fund_remark_3 import fund_remark_3
+from .fund_remark_4 import fund_remark_4
+from .fund_remark_new_manager import fund_manager_preferrence
+from .fund_manager_profile_remark import fund_manager_profile
+from .fund_remark_new_company import fund_company_preferrence
+
+# 组合分析
+from .portfolio_analysis_port import asset_for_portfolio_time_period
+from .portfolio_analysis_port import asset_for_portfolio
+from .portfolio_analysis_port import asset_for_portfolio_change
+from .portfolio_analysis_port import industry_for_portfolio
+from .portfolio_analysis_port import industry_for_portfolio_change
+from .portfolio_analysis_port import max_stocks_for_portfolio
+from .portfolio_analysis_port import max_bonds_for_portfolio
+from .portfolio_analysis_port import bonds_distribution_for_portfolio
+from .portfolio_analysis_port import bonds_distribution_for_portfolio_change
+from .portfolio_analysis_port import portfolio_style_analysis
+from .portfolio_analysis_port import asset_for_portfolio_half_year_time_period
+
+# 五星基金画图
+from .fund_five_star_picture import fund_five_star_picture
+from .fund_five_star_picture import fund_five_star_nav_pic
+#%%
+# 基金比较
+# 业绩走势、收益与风险
+from .fund_comparison import is_funds_data, is_funds_data_priv
+from .fund_comparison import get_funds_period, get_funds_period_priv
+from .fund_comparison import get_funds_performance, get_funds_performance_priv
+from .fund_comparison import get_funds_return_rolling_priv
+from .fund_comparison import get_funds_return_risk_indicators
+from .fund_comparison import get_funds_return_distribution
+from .fund_comparison import get_funds_interval_return
+from .fund_comparison import get_funds_interval_mdd
+from .fund_comparison import get_funds_latest_nv_day
+from .fund_comparison import get_returns_forecast
+# from .fund_comparison import get_funds_return_risk_indicators
+from .fund_comparison import get_ewma_var_comparison
+from .fund_comparison import get_funds_industry_allocation_vachange
+from .fund_comparison import get_funds_multi_brinson
+from .fund_comparison import get_represent_fund_comparison_period
+
+from .factor_attribution_comparison import stock_funds_return_decomposition_comparison
+from .good_funds_index_deployment import cal_good_funds_rev, get_good_funds_period
+
+# %%
+# 1.5 版本
+from .fund_manager_review_v15 import get_manager_scenarios_return
+from .fund_manager_review_v15 import get_manager_top10_stock
+from .fund_manager_review_v15 import get_manager_top5_bond
+from .fund_manager_review_v15 import get_manager_all_stock
+from .fund_manager_review_v15 import get_manager_power
+# from .fundasset_asset_deployment import semester_report
+
+# %%
+# 1.6版本
+from .warning_v16 import save_warning_data
+from .warning_v16 import update_stock_warnings
+
+#%%
+# 客户管理
+from .client_holding_analysis import update_reinvest_transactions_for_one_fund
+from .client_holding_analysis import update_client_holding_revenue
+from .client_holding_analysis import get_fund_return_and_transaction
+from .client_holding_analysis import cal_single_fund_cum_income
+from .client_holding_analysis import get_client_holding_period
+# from .client_holding_analysis_v2 import update_user_clients_holding_revenue
+from .client_holding_analysis import update_all_clients_holding_revenue
+from .client_holding_analysis import redeem_available
+from .client_holding_analysis import get_client_holding_dist
+# from .client_holding_analysis import get_client_holding_cumulative_return
+from .client_holding_analysis import calculate_client_return_decomposition
+from .client_holding_analysis import calculate_client_funds_indicators
+from .client_holding_analysis import calculate_funds_correlation
+from .client_holding_analysis import calculate_client_asset_dist
+from .client_holding_analysis import calculate_client_industry_dist
+from .client_holding_analysis import calculate_client_top10_stocks
+from .client_holding_analysis import calculate_client_bond_dist
+from .client_holding_analysis import calculate_client_top5_bonds
+from .client_holding_analysis import excel_import_judge
+from .client_holding_analysis import minimum_purchase
+from .client_holding_analysis import maximum_redeem
+from .client_holding_analysis import get_invest_return_by_transactions
+from .client_holding_analysis import get_holding_amount_by_transactions
+from .client_analysis_new import update_all_clients_indicators
+from .client_analysis_new import update_client_indicators
+# from .client_holding_analysis import get_client_indicators
+from .client_holding_analysis import get_client_period_return
+from .client_holding_analysis import get_client_rolling_return
+from .client_holding_analysis import get_page_index_cumulative_return
+# from .client_analysis import client_holding_quarter_ends
+#%%
+# 实时估值
+from .real_time_valuation import get_tracking_data_server
+from .real_time_valuation import get_stats_data
+from .real_time_valuation import real_time_value
+from .real_time_valuation import get_last_NV
+from .real_time_valuation import get_last_NV_cache
+
+# 指数实时价格
+# from .stock_market_index import get_gold_price
+from .stock_market_index import get_current_stock_market_index
+from .stock_market_index import get_json_current_stock_price
+
+# 计算收益率接口
+from .fund_rev_in_first_page import cal_first_page_rev_stat
+from .rev_cell_deployment import cal_rev_cell
+from .hk_stock_interval_return import hk_stock_interval_return_1
+
+#%%
+# 基金公司基本信息定时任务
+from .fund_company_info import update_fund_company_info
+
+#%%
+# 基金经理比较
+from .manager_comparison import get_manager_comparison_period
+from .manager_comparison import manager_index_comparison
+from .manager_comparison import manager_interval_return_comparison
+from .manager_comparison import manager_maximum_drawdown_comparison
+from .manager_comparison import get_manager_var_comparison
+
+
+
+#%%
+# 资产配置
+# 生成组合
+# from.fund_portfolio_optimize import generate_portfolio
+# from.fund_portfolio_optimize import auto_allocation_high_risk
+# from.fund_portfolio_optimize import auto_allocation_low_risk
+
+from.product_summary import get_fund_return_data_new
+
+from.manager_platform_port import get_fund_manager_info_new
+
+from.scenarios_return import get_scenarios_return_pro
+
+from.fund_evaluating_words import get_assets_class_data
+
+from.fund_evaluating_words import major_assets
+
+from.fund_evaluating_words import get_funds_stock_style_new_2
+
+# from.fund_evaluating_words import get_drawdown_volatility
+
+from.fund_evaluating_words import get_scenarios_analysis
+
+from.fund_evaluating_words import get_fund_indicator
+
+from.fund_evaluating_words import get_factor_exposure_new
+
+from.fund_evaluating_words import major_assets_distribution
+
+from.fund_evaluating_words import get_fund_industry_tips
+
+from.fund_evaluating_words import get_fund_Brinson_rank
+
+# from.fund_evaluating_words import get_max_stock_time
+
+from.fund_evaluating_words import get_drawdown_new
+
+from.fund_evaluating_words import get_volatility_new
+
+from.fund_evaluating_words import major_assets_distribution_stock
+
+from.fund_evaluating_words import major_assets_distribution_bond
+
+from.fund_evaluating_words import get_max_time_stock
+
+
+from.fund_evaluating_words import get_max_time_bond
+
+from.fund_evaluating_words import get_funds_stock_style_new_2_bond
+
+from .fund_manager_interval_rank_new import getFundManagerRank
+
+from .fund_indicators_calculator import calculate_fund_indicators_new,calculate_fund_indicators_weekend,calculate_fund_indicator_realtime,calculate_index_indicator_realtime
+from .fund_indicators_calculator import calculate_fund_indicator_mean_by_date_sp
+
+#私募
+from .fund_ret_calculator_priv import calculate_funds_nv_miss_rate
+from .fund_ret_calculator_priv import calculate_funds_period_return_priv_update,calculate_funds_period_return_priv_month_update,calculate_funds_period_return_priv_quarter_update,calculate_funds_period_return_priv_year_update
+from .fund_ret_calculator_priv import calculate_funds_period_return_priv_update_batch,calculate_funds_period_return_priv_month_update_batch,calculate_funds_period_return_priv_quarter_update_batch,calculate_funds_period_return_priv_year_update_batch
+from .fund_ret_calculator_priv import calculate_funds_nav_priv_dx,calculate_funds_period_return_priv_dx,calculate_funds_nav_priv_pj,calculate_funds_period_return_priv_pj
+
+from .fund_return_risk_priv import get_fund_and_index_interval_maximum_drawdown_priv
+from .fund_return_risk_priv import get_fund_period_risk_priv
+from .fund_return_risk_priv import get_rolling_mdds_priv
+from .fund_return_risk_priv import get_ewma_var_forcast_priv
+from .fund_return_risk_priv import get_return_risk_data_priv
+from .fund_return_risk_priv import get_risk_indicator_innercodes_priv
+from .fund_return_risk_priv import calculate_fund_indicator_realtime_priv
+from .fund_return_risk_priv import calculate_index_indicator_realtime_priv
+from .fund_indicators_calculator_priv import save_fund_estimate
+from .fund_indicators_calculator_priv import save_indicators_mid
+from .fund_indicators_calculator_priv import calculate_fund_indicators_priv
+from .fund_indicators_calculator_priv import calculate_fund_indicators_priv_by_date
+
+
+#新风险收益指标算法
+from .fund_indicators_calculator_custom import get_client_indicators_custom
+
+from .index_indicators_calculator import calculate_index_indicators_week
+
+
+#微信小程序
+from .wx_index_indicators_calculator import get_index_recommend_performance
+
+
+
+
+

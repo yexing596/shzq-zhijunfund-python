@@ -1,0 +1,72 @@
+CREATE TABLE zhijunfund.fund_class_index (
+    id                          bigint(20)         NOT NULL         AUTO_INCREMENT  comment 'id',
+    class_type                  varchar(10)        NOT NULL,
+    class_code                  int(11)            NOT NULL,
+    TradingDay                  datetime           NOT NULL,
+    unit_return                 decimal(8, 6)      NULL,
+    cum_return                  decimal(8, 6)      NULL,
+    complex_return              decimal(8, 6)      NULL,
+    update_time                 timestamp          NOT NULL         comment '更新时间'  DEFAULT  CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    jsid                        bigint(20)         NOT NULL,
+    UNIQUE KEY (class_code, TradingDay),
+    UNIQUE KEY JSID (jsid),
+    KEY          (class_code),
+    KEY          (TradingDay),
+    KEY          (class_type),
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+CREATE TABLE zhijunfund.mf_rolling_return (
+    id                          bigint(20)         NOT NULL         AUTO_INCREMENT  comment 'id',
+    InnerCode                   int(11)            NOT NULL,
+    SecuCode                    varchar(10)        NOT NULL,
+    EndDate                     datetime           NOT NULL,
+    calendar                    varchar(10)        NOT NULL,
+    Freq                        int(5)             NOT NULL,
+    freq_return                 decimal(8, 6)      NULL,
+    freq_rank                   int(11)            NULL,
+    fund_type                   varchar(10)        NOT NULL,
+    all_num                     int(11)            NULL,
+    update_time                 timestamp          NOT NULL         comment '更新时间'  DEFAULT  CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    jsid                        bigint(20)         NOT NULL,
+    UNIQUE KEY (InnerCode, EndDate, Freq),
+    UNIQUE KEY (InnerCode, calendar, Freq),
+    UNIQUE KEY JSID (jsid),
+    KEY          (InnerCode),
+    KEY          (SecuCode),
+    KEY          (EndDate),
+    KEY          (calendar),
+    KEY          (Freq),
+    KEY          (freq_rank),
+    KEY          (InnerCode, Freq),
+    KEY          (InnerCode, EndDate),
+    KEY          (InnerCode, calendar),
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+CREATE TABLE zhijunfund.mf_interval_return_risk_rank (
+    id                          bigint(20)         NOT NULL         AUTO_INCREMENT  comment 'id',
+    InnerCode            int                                 not null,
+    SecuCode             varchar(10)                         not null,
+    intervals            int(10)                             not null,
+    interval_return      decimal(10, 6)                      null,
+    return_rank_market   decimal(10, 6)                      null,
+    return_rank_class    decimal(10, 6)                      null,
+    interval_risk        decimal(10, 6)                      null,
+    risk_rank_market     decimal(10, 6)                      null,
+    risk_rank_class      decimal(10, 6)                      null,
+    update_time                 timestamp          NOT NULL         comment '更新时间'  DEFAULT  CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    jsid                        bigint(20)         NOT NULL,
+    UNIQUE KEY (InnerCode, intervals),
+    UNIQUE KEY JSID (jsid),
+    KEY          (InnerCode),
+    KEY          (SecuCode),
+    KEY          (intervals),
+    KEY          (return_rank_market),
+    KEY          (return_rank_class),
+    KEY          (risk_rank_market),
+    KEY          (risk_rank_class),
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

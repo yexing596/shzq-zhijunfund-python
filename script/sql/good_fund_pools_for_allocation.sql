@@ -1,0 +1,22 @@
+CREATE TABLE zhijunfund.good_fund_pools_for_allocation (
+    id                      bigint(20)         NOT NULL         AUTO_INCREMENT  comment 'ID',
+    Version                 varchar(20)        NULL             comment '版本',
+    Pub_day                 datetime           NOT NULL         comment '发布日期',
+    InnerCode               int(11)            NOT NULL         comment '内部编码',
+    SecuCode                varchar(30)        NULL             comment '基金交易代码',
+    MainCode                varchar(30)        NULL             comment '基金主代码',
+    ChiName                 varchar(100)       NULL             comment '基金全称',
+    Stars                   tinyint(4)         NULL             comment '基金星级',
+    asset_type              varchar(100)       NULL             comment '基金资产配置分类',
+    fund_type               varchar(30)        NULL             comment '优选基金大类',
+    fund_type2              varchar(30)        NULL             comment '子类型',
+    update_time             timestamp          NOT NULL         comment '更新时间'  DEFAULT  CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    jsid                    bigint(20)         NOT NULL,
+    UNIQUE KEY  JSID (jsid),
+    UNIQUE KEY  InnerCode (InnerCode, SecuCode, Pub_day),
+    KEY  InnerCode2 (InnerCode, Pub_day),
+    KEY  InnerCode3 (InnerCode),
+    KEY  SecuCode1 (SecuCode, Pub_day),
+    KEY  SecuCode2 (SecuCode),
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

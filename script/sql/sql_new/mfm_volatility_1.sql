@@ -1,0 +1,43 @@
+create table zhijunfund.mfm_volatility_1
+(
+    id              bigint auto_increment comment 'id'
+        primary key,
+    PersonalCode    int                                 not null,
+    ChineseName     varchar(50)                         not null,
+    EndDate         datetime                            not null,
+    volatility_1    decimal(18, 6)                      null,
+    volatility_3    decimal(18, 6)                      null,
+    volatility_6    decimal(18, 6)                      null,
+    volatility_12   decimal(18, 6)                      null,
+    volatility_24   decimal(18, 6)                      null,
+    volatility_36   decimal(18, 6)                      null,
+    volatility_60   decimal(18, 6)                      null,
+    volatility_0    decimal(18, 6)                      null,
+    volatility_7    decimal(18, 6)                      null,
+    volatility_100  decimal(18, 6)                      null,
+    rank_1          int(10)                             null,
+    rank_3          int(10)                             null,
+    rank_6          int(10)                             null,
+    rank_12         int(10)                             null,
+    rank_24         int(10)                             null,
+    rank_36         int(10)                             null,
+    rank_60         int(10)                             null,
+    rank_0          int(10)                             null,
+    rank_7          int(10)                             null,
+    rank_all_num_1  int(10)                             null,
+    rank_all_num_3  int(10)                             null,
+    rank_all_num_6  int(10)                             null,
+    rank_all_num_12 int(10)                             null,
+    rank_all_num_24 int(10)                             null,
+    rank_all_num_36 int(10)                             null,
+    rank_all_num_60 int(10)                             null,
+    rank_all_num_0  int(10)                             null,
+    rank_all_num_7  int(10)                             null,
+    manager_type    tinyint                             not null,
+    update_time     timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '更新时间',
+    jsid            bigint                              not null,
+    constraint PersonalCode
+        unique (PersonalCode, EndDate, manager_type),
+    constraint jsid
+        unique (jsid)
+);

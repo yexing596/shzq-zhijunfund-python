@@ -1,0 +1,21 @@
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+/__pycache__/
+**/__pycache__/
+
+*.idea
+.DS_Store
+/venv/
+/logs/
+**/logs/
+/gun_log/
+**/gun_log/
+**/venv/
+*/logs/
+**/logs/**
+/venv1/
+**gun_log
+*.ipynb_checkpoints
